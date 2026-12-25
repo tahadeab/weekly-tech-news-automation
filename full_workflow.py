@@ -25,6 +25,7 @@ def run_workflow(
     output_file=None,
     dry_run=False,
     feeds=None,
+    report_date=None,
 ):
     """Collect articles and build the report.
 
@@ -41,7 +42,7 @@ def run_workflow(
     print(f"Collected {len(articles)} articles -> {articles_file}")
 
     print("Step 2: Generating report...")
-    generate_report(articles_file, output_file)
+    generate_report(articles_file, output_file, report_date=report_date)
     print(f"Report saved -> {output_file}")
 
     if dry_run:
@@ -78,11 +79,17 @@ def main(argv=None):
         default=os.getenv("REPORT_OUTPUT", "weekly_tech_report.md"),
         help="Path for the generated Markdown report.",
     )
+    parser.add_argument(
+        "--date",
+        default=None,
+        help="Report date (YYYY-MM-DD). Defaults to today's date in UTC.",
+    )
     args = parser.parse_args(argv)
     return run_workflow(
         articles_file=args.articles_file,
         output_file=args.output,
         dry_run=args.dry_run,
+        report_date=args.date,
     )
 
 

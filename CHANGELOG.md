@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 - RSS collector with configurable feeds via `RSS_FEEDS` (`Name=URL`, comma separated).
-- `--dry-run` flag, `--articles-file`, and `--output` options in `full_workflow.py`.
+- `--dry-run` flag, `--articles-file`, `--output`, and `--date` options in `full_workflow.py`.
 - Unit tests for RSS parsing/collection, report generation, and workflow orchestration (fully mocked, no network).
 - Pinned dependencies in `requirements.txt` and dev tooling in `requirements-dev.txt`.
 - GitHub Actions CI workflow (ruff lint + pytest on Python 3.11).
