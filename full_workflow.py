@@ -11,7 +11,7 @@ def load_env_file(path=".env"):
     """Load KEY=VALUE pairs from a local .env file without overriding env vars."""
     if not os.path.exists(path):
         return
-    with open(path, "r", encoding="utf-8") as handle:
+    with open(path, encoding="utf-8") as handle:
         for line in handle:
             line = line.strip()
             if not line or line.startswith("#") or "=" not in line:

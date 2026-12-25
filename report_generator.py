@@ -43,7 +43,7 @@ def build_report(articles, report_date=None):
 
 def generate_report(articles_file, output_file, report_date=None):
     """Read articles from JSON and write the Markdown report file."""
-    with open(articles_file, "r", encoding="utf-8") as handle:
+    with open(articles_file, encoding="utf-8") as handle:
         articles = json.load(handle)
 
     if not isinstance(articles, list):
